@@ -60,6 +60,23 @@ def test_export_contains_price_rows_and_no_runtime_diagnostics(
     assert "DATA_GOV_API_KEY" not in payload
     assert "fetch('./prices.json'" in page
     assert "Test Market" not in page
+    assert "Simple offer comparison" in page
+    assert "commission cut (%)" in page.lower()
+    assert "estimated amount farmer gets" in page.lower()
+    assert "commissionpercent" in page.lower()
+    assert "localstorage.setitem" in page.lower()
+    assert "saved comparison" in page.lower()
+    assert "Start over" in page
+    assert "Add another offer to compare" in page
+    assert "farmer gets = quantity" in page.lower()
+    assert "color-scheme:light" in page.lower()
+    assert "Install app" in page
+    assert "serviceWorker.register('./service-worker.js')" in page
+    assert (output / "manifest.webmanifest").is_file()
+    assert (output / "service-worker.js").is_file()
+    assert (output / "icons/icon-192.png").is_file()
+    assert (output / "icons/icon-512.png").is_file()
+    assert '"display": "standalone"' in (output / "manifest.webmanifest").read_text()
 
 
 def test_export_refuses_empty_snapshot(tmp_path: Path, test_settings):

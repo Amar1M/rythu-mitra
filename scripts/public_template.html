@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f7f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Compare mandi and buyer offers and see your estimated payout after commission.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>KisanMandi | Simple offer comparison</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f2;--panel:#ffffff;--panel2:#f8faf7;--line:#d6e0d4;--text:#17251b;--muted:#596a5d;--green:#246b3a;--amber:#815500;--red:#a52f27}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:940px;margin:auto;padding:22px 16px 48px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{color:var(--green);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}.app-tools{display:flex;align-items:center;gap:10px}.connection{font-size:.78rem;color:var(--muted)}.install-help{font-size:.78rem;color:var(--muted);text-align:right;margin:4px 0 0}.install-button{padding:7px 10px;font-size:.82rem}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;letter-spacing:-.04em;margin:.55rem 0}.intro{max-width:720px;color:#46584b}h2{font-size:1.35rem;margin:0 0 8px}.muted{color:var(--muted)}
+.notice{border:1px solid #e2c983;background:#fff8e6;padding:13px 15px;border-radius:12px;margin:18px 0;color:#553e0c}.notice strong{color:var(--amber)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.steps{color:var(--muted);margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:grid;gap:6px;font-weight:700;font-size:.92rem}input,button,select{font:inherit}input,select{width:100%;padding:11px;border:1px solid #aab9a9;border-radius:9px;background:#fff;color:var(--text)}input::placeholder{color:#748477}.hint{font-size:.82rem;color:var(--muted);font-weight:400}
+.offer-fields{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}.offer-fields h3{font-size:1rem;margin:0 0 12px}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:1px solid #aab9a9;border-radius:9px;padding:10px 14px;background:#edf3eb;color:var(--text);font-weight:750;cursor:pointer}button.primary{background:var(--green);color:#132417;border-color:var(--green)}button:hover{filter:brightness(1.1)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.status{min-height:1.5em;color:var(--muted);margin-top:12px}.offers{display:grid;gap:10px;margin-top:14px}.offer-card{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:15px}.offer-card.best{border-color:var(--green);box-shadow:0 0 0 1px #246b3a33}.offer-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.market{font-size:1.04rem;font-weight:800}.net{text-align:right;color:var(--green);font-size:1.22rem;font-weight:850}.negative{color:var(--red)}.net small{display:block;color:var(--muted);font-size:.72rem;font-weight:500}.offer-detail{display:flex;flex-wrap:wrap;gap:6px 18px;color:#46584b;font-size:.9rem;margin-top:10px}.fresh{font-size:.84rem;color:var(--muted);margin-top:8px}.fresh.old{color:var(--amber)}.fresh.future{color:var(--red)}
+.disclaimer{font-size:.86rem;color:var(--muted);border-left:3px solid var(--amber);padding-left:11px;margin:15px 0 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:18px 0}summary{cursor:pointer;font-weight:750}details .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.cards{display:grid;gap:9px;margin-top:12px}.price-card{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:10px}.price{text-align:right;color:var(--green);font-weight:800}.price small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}.stale,.snapshot-summary{color:var(--amber);font-size:.84rem;margin-top:5px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:var(--muted);font-size:.86rem}a{color:var(--green)}
+@media(max-width:580px){main{padding:18px 12px 38px}.grid,details .filters{grid-template-columns:1fr}.offer-head{display:block}.net{text-align:left;margin-top:8px}.price-card{grid-template-columns:1fr}.price{text-align:left}.panel{padding:15px}}
+@media print{body{background:#fff;color:#111}.brand,h1,.intro,.notice,.buttons,details,footer{display:none!important}.panel,.offer-card{background:#fff!important;color:#111!important;border-color:#aaa!important;break-inside:avoid}.muted,.steps,.offer-detail,.fresh,.disclaimer{color:#333!important}.net{color:#111!important}main{padding:0}}
+</style>
+</head>
+<body><main>
+<div class="topline"><div class="brand">KisanMandi · Farmer helper</div><div class="app-tools"><span id="connection" class="connection">Online</span><button id="install-app" class="install-button" type="button" hidden>Install app</button></div></div>
+<p class="install-help">To add to your phone: browser menu ⋮ → “Install app” or “Add to Home screen”.</p>
+<h1>Compare buyer offers</h1>
+<p class="intro">Enter your crop, quantity, and each buyer’s offer. See the estimated amount you would receive after commission.</p>
+<div class="notice"><strong>Check before you sell:</strong> Offers are entered by you, not verified. Confirm the price, commission, accepted quantity, and payment with the mandi or buyer.</div>
+<section class="panel" aria-labelledby="planner-title">
+<h2 id="planner-title">Your crop and quantity</h2>
+<p class="steps">Add the offers you receive. Compare the final amount after commission.</p>
+<p class="muted">Saved on this phone/browser only. Nothing is uploaded. “Start over” clears saved offers.</p>
+<form id="offer-form">
+<div class="grid">
+<label>Crop name<input name="crop" id="crop" maxlength="80" required placeholder="For example: Tomato"></label>
+<label>Quantity to sell (quintals)<input name="quantity" id="quantity" type="number" min="0.01" max="100000" step="0.01" required placeholder="For example: 20 quintals"></label>
+</div>
+<div class="offer-fields">
+<h3>Add one buyer or mandi offer</h3>
+<div class="grid">
+<label>Mandi or buyer name<input name="market" maxlength="100" required placeholder="Mandi or buyer"></label>
+<label>Offer date<input name="quote_date" id="quote-date" type="date" required></label>
+<label>Offer per quintal<input name="price" type="number" min="0.01" max="10000000" step="0.01" required placeholder="₹ per quintal"></label>
+<label>Commission cut (%)<input name="commission_percent" type="number" min="0" max="100" step="0.01" required value="0" placeholder="For example: 5"><span class="hint">Percentage deducted from the offer per quintal.</span></label>
+</div>
+</div>
+<div class="buttons"><button class="primary" type="submit">Add offer</button><button id="new-comparison" type="button">Start over</button><button id="print-offers" type="button">Print</button></div>
+</form>
+<p id="status" class="status" role="status" aria-live="polite">Start by entering your crop and load size, then add an offer.</p>
+<div id="offers" class="offers" aria-live="polite"></div>
+<p class="disclaimer"><strong>How we calculate:</strong> Commission per quintal = offer per quintal × commission percentage ÷ 100. Farmer gets = quantity × (offer per quintal − commission per quintal). This does not include any other deductions. Compare the same crop, quantity, and quality.
+</section>
+<details>
+<summary>Older stored mandi prices (reference only)</summary>
+<p class="muted">These are historical reports, not today’s offers. Check their reporting date and confirm current prices directly.</p>
+<div id="snapshot-summary" class="snapshot-summary">Loading historical snapshot date…</div>
+<div class="filters">
+<label for="district">District<select id="district" disabled><option value="">Loading…</option></select></label>
+<label for="commodity">Crop<select id="commodity" disabled><option value="">Choose a district first</option></select></label>
+</div>
+<div id="history-status" class="status" role="status" aria-live="polite">Loading historical observations…</div><div id="cards" class="cards"></div>
+</details>
+<footer><div id="updated">Historical snapshot time: unavailable</div><div>Saved offers stay in this browser on this device only; they are not uploaded or synced. Clear them with “Start over.” Historical observations may be old.</div><div><a href="https://github.com/Amar1M/kisanmandi">Project source on GitHub</a></div></footer>
+</main>
+<script>
+'use strict';
+const form=document.querySelector('#offer-form'), statusEl=document.querySelector('#status'), offersEl=document.querySelector('#offers');
+const cropInput=document.querySelector('#crop'), quantityInput=document.querySelector('#quantity'), dateInput=document.querySelector('#quote-date');
+const district=document.querySelector('#district'), commodity=document.querySelector('#commodity');
+const historyStatus=document.querySelector('#history-status'), historyCards=document.querySelector('#cards');
+const updated=document.querySelector('#updated'), snapshotSummary=document.querySelector('#snapshot-summary');
+const OFFERS_KEY='kisanmandi.saved-offers.v2';const offers=[];let records=[];
+const DAY_MS=86400000;const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2});
+function localToday(){const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function loadSavedOffers(){try{const items=JSON.parse(localStorage.getItem(OFFERS_KEY)||'[]');if(!Array.isArray(items))return [];const valid=items.filter(o=>o&&typeof o.crop==='string'&&typeof o.market==='string'&&typeof o.quoteDate==='string'&&Number.isFinite(o.quantity)&&o.quantity>0&&Number.isFinite(o.price)&&o.price>0&&Number.isFinite(o.commissionPercent)&&o.commissionPercent>=0&&o.commissionPercent<=100);if(!valid.length)return [];const first=valid[0];return valid.filter(o=>o.crop.toLocaleLowerCase()===first.crop.toLocaleLowerCase()&&o.quantity===first.quantity);}catch(_){return [];}}
+function saveOffers(){try{localStorage.setItem(OFFERS_KEY,JSON.stringify(offers));return true;}catch(_){return false;}}
+dateInput.max=localToday();dateInput.value=localToday();
+function text(tag,className,value){const node=document.createElement(tag);if(className)node.className=className;node.textContent=value;return node;}
+function quoteAge(date){const d=new Date(date+'T00:00:00Z');if(Number.isNaN(d.valueOf()))return null;return Math.floor((Date.now()-d.getTime())/DAY_MS);}
+function payout(offer){const commissionPerQ=offer.price*offer.commissionPercent/100;const netPerQ=offer.price-commissionPerQ;return {commissionPerQ,netPerQ,total:netPerQ*offer.quantity};}
+function renderOffers(){offersEl.replaceChildren();if(!offers.length)return;const sorted=[...offers].sort((a,b)=>payout(b).total-payout(a).total);const best=sorted[0];
+statusEl.textContent=offers.length<2?'Offer added. Add another offer to compare.':'Highest estimated farmer payout is shown first.';
+for(const offer of sorted){const calc=payout(offer);const card=document.createElement('article');card.className=offer===best?'offer-card best':'offer-card';const head=document.createElement('div');head.className='offer-head';const details=document.createElement('div');details.append(text('div','market',offer.market));details.append(text('div','muted',`${offer.crop} · ${offer.quantity.toLocaleString('en-IN')} quintals`));const amountNode=text('div',calc.total<0?'net negative':'net',money.format(calc.total));amountNode.append(text('small','','estimated amount farmer gets'));head.append(details,amountNode);card.append(head);
+const detail=document.createElement('div');detail.className='offer-detail';detail.append(text('span','',`Offer: ${money.format(offer.price)} / quintal`));detail.append(text('span','',`Commission: ${offer.commissionPercent}% (${money.format(calc.commissionPerQ)} / quintal)`));detail.append(text('span','',`After commission: ${money.format(calc.netPerQ)} / quintal`));detail.append(text('span','',`Quantity: ${offer.quantity.toLocaleString('en-IN')} quintals`));detail.append(text('span','',`Offer date: ${offer.quoteDate}`));card.append(detail);
+const age=quoteAge(offer.quoteDate);let freshness='Confirm the offer before travelling.';let freshnessClass='fresh';if(age===null){freshness='Offer date could not be read. Confirm the offer.';freshnessClass='fresh old';}else if(age<0){freshness='Future offer date—check the date.';freshnessClass='fresh future';}else if(age>7){freshness=`Old offer (${age} days ago). Confirm it is still available.`;freshnessClass='fresh old';}else if(age>2){freshness=`Offer entered ${age} days ago. Reconfirm before travelling.`;freshnessClass='fresh old';}card.append(text('div',freshnessClass,freshness));offersEl.append(card);}}
+form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const crop=cropInput.value.trim(),qty=Number(quantityInput.value),quoteDate=dateInput.value,price=Number(form.elements.price.value),commissionPercent=Number(form.elements.commission_percent.value),market=form.elements.market.value.trim();if(!crop||!market||qty<=0||price<=0||commissionPercent<0||commissionPercent>100){statusEl.textContent='Check the crop, quantity, offer, and commission, then try again.';return;}if(quoteDate>localToday()){statusEl.textContent='The offer date cannot be in the future.';return;}if(offers.length&&(offers[0].crop.toLocaleLowerCase()!==crop.toLocaleLowerCase()||offers[0].quantity!==qty)){statusEl.textContent='For a fair comparison, use the same crop and quantity. Press Start over to compare a different crop or load.';return;}offers.push({crop,quantity:qty,market,quoteDate,price,commissionPercent});form.elements.market.value='';form.elements.price.value='';form.elements.commission_percent.value='0';dateInput.value=localToday();if(offers.length===1){cropInput.disabled=true;quantityInput.disabled=true;}const saved=saveOffers();renderOffers();if(!saved)statusEl.textContent='Offer added for now, but this browser could not save it. Keep this page open.';});
+document.querySelector('#new-comparison').addEventListener('click',()=>{if(offers.length&&!window.confirm('Clear the saved comparison from this device and start over?'))return;offers.length=0;try{localStorage.removeItem(OFFERS_KEY);}catch(_){}form.reset();cropInput.disabled=false;quantityInput.disabled=false;dateInput.max=localToday();dateInput.value=localToday();form.elements.commission_percent.value='0';offersEl.replaceChildren();statusEl.textContent='Saved comparison cleared. Enter a crop and quantity to start again.';});
+document.querySelector('#print-offers').addEventListener('click',()=>{if(!offers.length){statusEl.textContent='Add at least one offer before printing.';return;}window.print();});
+const restored=loadSavedOffers();if(restored.length){offers.push(...restored);cropInput.value=restored[0].crop;quantityInput.value=String(restored[0].quantity);cropInput.disabled=true;quantityInput.disabled=true;renderOffers();statusEl.textContent='Your saved comparison has been restored on this device. Add an offer or press Start over.';}
+function setOptions(select,values,prompt){select.replaceChildren();const first=document.createElement('option');first.value='';first.textContent=prompt;select.append(first);for(const value of values){const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option);}}
+function renderHistory(){historyCards.replaceChildren();if(!district.value||!commodity.value){historyStatus.textContent='Choose a district and crop to browse historical observations.';return;}const rows=records.filter(r=>r.district===district.value&&r.commodity===commodity.value).sort((a,b)=>b.arrival_date.localeCompare(a.arrival_date)||a.market.localeCompare(b.market));historyStatus.textContent=rows.length?`${rows.length} historical report${rows.length===1?'':'s'} found. Confirm today’s offer directly.`:'No matching historical reports in this snapshot.';for(const row of rows){const card=document.createElement('article');card.className='price-card';const info=document.createElement('div');info.append(text('div','market',row.market||'Market not named'));info.append(text('div','muted',[row.variety,row.grade].filter(Boolean).join(' · ')||'Variety/grade not reported'));const age=quoteAge(row.arrival_date);info.append(text('div','stale',age===null?'Reporting date unavailable':age<0?'Future report date—verify it.':`Reported ${age} days ago; confirm before travelling.`));const price=document.createElement('div');price.className='price';price.textContent=row.modal_price===null?'Price unavailable':money.format(Number(row.modal_price));price.append(text('small','','modal price / quintal'));card.append(info,price);historyCards.append(card);}}
+district.addEventListener('change',()=>{const crops=[...new Set(records.filter(r=>r.district===district.value).map(r=>r.commodity))].sort((a,b)=>a.localeCompare(b));setOptions(commodity,crops,'Choose a crop');commodity.disabled=!crops.length;renderHistory();});commodity.addEventListener('change',renderHistory);
+fetch('./prices.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Snapshot unavailable');return response.json();}).then(data=>{records=Array.isArray(data.records)?data.records:[];updated.textContent=`Historical snapshot generated: ${new Date(data.generated_at).toLocaleString()} · ${records.length} observations`;const dates=records.map(r=>r.arrival_date).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();const latest=dates.at(-1);if(latest){const age=quoteAge(latest);snapshotSummary.textContent=`Latest reported date: ${latest}${age===null?'':` (${age} days ago)`}. Historical reference only.`;}else{snapshotSummary.textContent='No valid dates are available in this historical snapshot.';}const districts=[...new Set(records.map(r=>r.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b));setOptions(district,districts,districts.length?'Choose a district':'No districts available');district.disabled=!districts.length;historyStatus.textContent='Choose a district and crop to browse historical reports.';}).catch(()=>{updated.textContent='Historical snapshot unavailable.';snapshotSummary.textContent='The offer comparison still works without the historical snapshot.';historyStatus.textContent='Could not load historical observations. Use the offer comparison above.';setOptions(district,[],'Snapshot unavailable');district.disabled=true;commodity.disabled=true;});
+const connection=document.querySelector('#connection');function updateConnection(){connection.textContent=navigator.onLine?'Online':'Offline · saved data only';}updateConnection();window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);
+let pendingInstall=null;const installButton=document.querySelector('#install-app');window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();pendingInstall=event;installButton.hidden=false;});installButton.addEventListener('click',async()=>{if(!pendingInstall)return;pendingInstall.prompt();await pendingInstall.userChoice;pendingInstall=null;installButton.hidden=true;});window.addEventListener('appinstalled',()=>{installButton.hidden=true;});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script>
+</body></html>
