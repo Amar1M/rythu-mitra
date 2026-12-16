@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "public/**"
+      - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -17,12 +18,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    name: Deploy static price guide
+  build:
+    name: Upload static site artifact
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out site snapshot
         uses: actions/checkout@v4
@@ -35,6 +33,14 @@ jobs:
         with:
           path: public
 
+  deploy:
+    name: Deploy static price guide
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy static site
         id: deployment
         uses: actions/deploy-pages@v4
